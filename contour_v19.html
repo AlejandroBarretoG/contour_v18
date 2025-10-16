@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contour Designer v1.0</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="gradient-generator contour-generator">
+        <div class="preview-section" id="preview-section">
+            <div class="section-header">
+                <p class="section-title">PREVISUALIZACIÓN</p>
+                <div class="header-buttons">
+                    <button id="native-picker-btn" title="Selector de Color Nativo">
+                        <span class="material-symbols-outlined">water_drop</span>
+                        <input type="color" id="native-color-input" style="position: absolute; visibility: hidden; width: 0; height: 0;">
+                    </button>
+                    
+                    <button id="visualizer-toggle-btn" title="Alternar Referencias Visuales" class="layer-visualizer-btn active">
+                        <span class="material-symbols-outlined">grid_3x3</span> 
+                    </button>
+                    
+                    <div class="help-tooltip">
+                        <span class="material-symbols-outlined">help_outline</span>
+                        <div class="tooltip-content">
+                            <b>Controles del Mouse (Preview):</b>
+                            <ul>
+                                <li><b>Arrastrar:</b> Ajustar radios de las esquinas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-wrapper">
+                 <div id="contour-preview"></div>
+                 <div id="contour-visualizer-overlay"></div>
+            </div>
+        </div>
+
+        <div id="design-list-section"></div>
+        
+        <div class="settings-container" id="contour-settings">
+
+            <div class="setting-row">
+                <label for="shape-type">Tipo de Forma:</label>
+                <div class="custom-select">
+                    <select id="shape-type">
+                        <option value="rounded">Bordes Redondeados (CSS)</option>
+                        <option value="radius-contour">Contorno Redondeado</option>
+                        <option value="superellipse">Superelipse (Experimental)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="radius-group" id="radius-group">
+                
+                <div class="radius-row radius-main-grid"> 
+                    <div class="radius-input-pair">
+                        <div class="input-label">Sup. Izq. X</div>
+                        <input type="number" id="input-tl-x" data-prop="rX" data-index="0" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Sup. Der. X</div>
+                        <input type="number" id="input-tr-x" data-prop="rX" data-index="1" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Sup. Izq. Y</div>
+                        <input type="number" id="input-tl-y" data-prop="rY" data-index="0" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Sup. Der. Y</div>
+                        <input type="number" id="input-tr-y" data-prop="rY" data-index="1" value="50" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="radius-separator"></div>
+                 
+                <div class="radius-row radius-main-grid">
+                    <div class="radius-input-pair">
+                        <div class="input-label">Inf. Izq. X</div>
+                        <input type="number" id="input-bl-x" data-prop="rX" data-index="3" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Inf. Der. X</div>
+                        <input type="number" id="input-br-x" data-prop="rX" data-index="2" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Inf. Izq. Y</div>
+                        <input type="number" id="input-bl-y" data-prop="rY" data-index="3" value="50" min="0" max="100">
+                    </div>
+                    <div class="radius-input-pair">
+                        <div class="input-label">Inf. Der. Y</div>
+                        <input type="number" id="input-br-y" data-prop="rY" data-index="2" value="50" min="0" max="100">
+                    </div>
+                </div>
+            </div>
+
+            <div class="radius-group" id="simple-radius-group" style="display: none;">
+                
+                <div class="radius-row">
+                    <div class="input-pair-container">
+                        <label for="simple-tl" class="simple-radius-label">Sup. Izq.</label>
+                        <input type="number" id="simple-tl" class="simple-radius-input" data-corner-index="0" value="13" min="0" max="100">
+                    </div>
+                    
+                    <div class="input-pair-container">
+                         <label for="simple-tr" class="simple-radius-label">Sup. Der.</label>
+                         <input type="number" id="simple-tr" class="simple-radius-input" data-corner-index="1" value="13" min="0" max="100">
+                    </div>
+                </div>
+                
+                <div class="radius-row">
+                    <div class="input-pair-container">
+                        <label for="simple-bl" class="simple-radius-label">Inf. Izq.</label>
+                        <input type="number" id="simple-bl" class="simple-radius-input" data-corner-index="3" value="13" min="0" max="100">
+                    </div>
+                    
+                    <div class="input-pair-container">
+                        <label for="simple-br" class="simple-radius-label">Inf. Der.</label>
+                        <input type="number" id="simple-br" class="simple-radius-input" data-corner-index="2" value="13" min="0" max="100">
+                    </div>
+                </div>
+            </div>
+            <div class="radius-group" id="superellipse-group" style="display: none;">
+                <div class="setting-row">
+                    <label for="superellipse-slider" style="flex-basis: 70px;">Curvatura:</label>
+                    <input type="range" id="superellipse-slider" list="superellipse-markers" min="-5" value="1" max="5" step="0.1" style="flex-grow: 1;">
+                    <span id="superellipse-value" class="slider-value-display">1.0</span>
+                </div>
+                 <datalist id="superellipse-markers">
+                    <option value="-5" label="Cóncavo"></option>
+                    <option value="-1" label="-1.0"></option>
+                    <option value="0" label="Recta"></option>
+                    <option value="1"></option>
+                    <option value="2.5" label="Curva"></option>
+                    <option value="5"></option>
+                </datalist>
+                 <div class="setting-row">
+                    <label for="simple-radius-slider" style="flex-basis: 70px;">Radio:</label>
+                    <input type="range" id="simple-radius-slider" min="0" value="45" max="150" step="1" style="flex-grow: 1;">
+                     <span id="simple-radius-value" class="slider-value-display">45</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="color-picker-area">
+            </div>
+    </main>
+
+    <script src="contour_script_manager.js"></script>
+    <script>
+        document.addEventListener('modulesLoaded', () => {
+            if(window.ContourTools && window.ContourTools.initializeApp) {
+                window.ContourTools.initializeApp();
+            } else {
+                 console.error("Contour Designer no se ha cargado correctamente.");
+            }
+        });
+    </script>
+</body>
+</html>
